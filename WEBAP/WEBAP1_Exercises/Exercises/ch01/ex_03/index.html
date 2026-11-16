@@ -10,9 +10,23 @@
         {
             // TODO: #greet: read #firstName and #lastName with val() and display a greeting in #output
 
+            $('#greet').click(function() {
+                var firstName = $('#firstName').val();
+                var lastName = $('#lastName').val();
+
             // TODO: error message in #message (class error) if a field is empty
 
+            if( lastName ==="" || firstName ===""){
+                $('#message').text("Please fill out all fields.").addClass("error");
+                $("#output").text("");
+            } 
+            else {
+                $("#message").text(" ").removeClass("error");
+                $("#output").html("Hello " + firstName + " " + lastName)
+            }
+
             // TODO: Enter in #lastName triggers the greeting
+            });
         });
     </script>
 </head>

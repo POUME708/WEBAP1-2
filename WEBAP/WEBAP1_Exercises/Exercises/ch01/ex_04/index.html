@@ -6,11 +6,53 @@
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
+        $(document).ready(function(){
+            $('#calc').click(function() {
             // TODO: #calc: read #a, #b and #op, convert the values to numbers and display the result in #result
+            var number1 = parseFloat($('#a').val());
+            var number2 = parseFloat($('#b').val());
+            console.log(number1)
+            console.log(number2)
+            var opselect = $('#op').val();
 
+            if(isNaN(number1) || isNaN(number2)){
+                var result = "invalid input"
+                $("#result").html(result)
+            }
+
+            else if (opselect === "+"){
+                var result = number1 + number2 
+                $("#result").html(result)
+            }
+
+            else if (opselect === "-"){
+                var result = number1 - number2 
+                $("#result").html(result)
+            }
+
+            else if (opselect === "*"){
+                var result = number1 * number2 
+                $("#result").html(result)
+            }
+
+            //problem!!!!!!!
+
+            else if (opselect === "/"){
+                if (number1 != 0 && number2 != 0){
+                        var result = "you cant devide by 0"
+                        $("#result").html(result)
+                }
+                else(){
+                var result = number1 / number2 
+                $("#result").html(result)
+                }
+            }
+            // bis hier problem ist wenn dividing mit 0 funktiuoniert nicht
+
+
+            
             // TODO: error messages for invalid input and division by zero
+            });
         });
     </script>
 </head>

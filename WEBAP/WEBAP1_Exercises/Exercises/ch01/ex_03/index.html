@@ -6,9 +6,10 @@
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
-            // TODO: #greet: read #firstName and #lastName with val() and display a greeting in #output
+    $(document).ready(function(){
+        $('#greet').click(function() {
+            var firstName = $('#firstName').val();
+            var lastName = $('#lastName').val();
 
             $('#greet').click(function() {
                 var firstName = $('#firstName').val();
@@ -28,6 +29,13 @@
             // TODO: Enter in #lastName triggers the greeting
             });
         });
+
+        $('#lastName').keypress(function(event) {
+            if (event.which === 13) {
+                $('#greet').click();
+            }
+        });
+    });
     </script>
 </head>
 <body>

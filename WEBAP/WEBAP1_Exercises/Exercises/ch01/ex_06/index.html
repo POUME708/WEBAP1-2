@@ -21,15 +21,29 @@
             });
 
             
-            $('#list li').click(function () {
-                $(this).toggleClass("done"); 
+            $('#list').on("click", "li", function () {
+                $(this).toggleClass("done");
+                updateCount();
+ 
             });
 
 
             function addTask() {
                 if ($('#task').val() != "") {
                     $('#list').append($("<li>").text($('#task').val()));   
+                    $('#task').val("");
+                    updateCount();
                 }
+            }
+
+            $('#clearDone').click(function () {
+                $("#list li.done").remove();
+                updateCount();
+            });
+
+                function updateCount() {
+                let openTasks = $("#list li").not(".done").length;
+                $('#count').text(openTasks);
             }
         });
 

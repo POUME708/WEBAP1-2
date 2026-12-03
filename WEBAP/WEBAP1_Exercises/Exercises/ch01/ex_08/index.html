@@ -11,14 +11,35 @@
     </style>
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
-            // TODO: click on a .question: slideToggle() the answer, toggle the class open
+$(document).ready(function() {
+    // Helper function to update the progress bar width
+    function updateBar() {
+        let openCount = $(".question.open").length;
+        $("#bar").stop().animate({
+            width: (openCount * 25) + "%"
+        }, 300);
+    }
 
-            // TODO: #showAll / #hideAll
+    // 1 & 2: Click on a .question
+    $(".question").click(function() {
+        $(this).next(".answer").stop().slideToggle();
+        $(this).toggleClass("open");
+        updateBar();
+    });
 
-            // TODO: animate the width of #bar
-        });
+    // 3: #showAll / #hideAll
+    $("#showAll").click(function() {
+        $(".answer").stop().slideDown();
+        $(".question").addClass("open");
+        updateBar(); 
+    });
+
+    $("#hideAll").click(function() {
+        $(".answer").stop().slideUp();
+        $(".question").removeClass("open");
+        updateBar();
+    });
+});
     </script>
 </head>
 <body>
